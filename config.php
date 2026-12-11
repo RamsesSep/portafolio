@@ -1,3 +1,3 @@
 <?php 
-echo "Hola soy config";
+// echo "Hola soy config";
 ?>
