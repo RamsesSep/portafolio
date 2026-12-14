@@ -7,6 +7,7 @@
 </head>
 <body>
 	<h1>Hello world!</h1>
+	<a href="?accion=salir" name="salir">Salir</a>
 
 	<header>
 		<div>

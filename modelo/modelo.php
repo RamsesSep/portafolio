@@ -1,21 +1,27 @@
 <?php 
 class Modelo {
-    /** 
-     * @var string $rutaBD
-     */
+    /** @var string $rutaBD */
     private $rutaBD;
+    /** @var PDO */
+    private $pdo;
 
     public function __construct()
     {
         $this->rutaBD  = __DIR__ . '/../bd/base.db';
+        $nueva = !file_exists($this->rutaBD);
+
+        $this->pdo = new PDO('sqlite:' . $this->rutaBD);
+        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        
+        if ($nueva) {
+            $this->crearTablas();
+        }
     }
     
     public function crearTablas()
     {
-        /** @var PDO */
-        $pdo = new PDO('sqlite:' . $this->rutaBD);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $pdo = $this->pdo;
 
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS perfil (

@@ -9,6 +9,6 @@ echo "admin";
     <title>Administrador</title>
 </head>
 <body>
-    
+    <a href="?accion=salir" name="salir">Salir</a>
 </body>
 </html>
