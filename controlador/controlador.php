@@ -23,12 +23,13 @@ class Controlador {
             return;
         }
 
-        
+        header('Cache-Control: no-store, no-cache, must-revalidate');
+        header('Pragma: no-cache');
+        header('Expires: 0');
         
         switch($accion) {
             case 'admin':
                 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {
-                    # code...
                     http_response_code(403);
                     exit('Acceso denegado');
                 }
@@ -38,14 +39,7 @@ class Controlador {
             default:
                 require dirname(__DIR__) . '/vista/vista.php';
         }
-
-
-        // $vista = (isset($_GET['vista']) && $_GET['vista'] === 'admin')
-        //     ? '/vista/admin.php'
-        //     : '/vista/vista.php';
         
-        // mando a llamar la vista
-        // require dirname(__DIR__) . $vista;
     }
 
     public function login() {
